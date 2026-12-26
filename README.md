@@ -16,7 +16,8 @@ and loads it into the in-memory filesystem before the game starts.
 ## Run
 
 Mount the directory holding the game files at `/data` (read-only is fine), and a
-writable directory at `/scores` for the shared high score table.
+writable directory at `/scores` for the shared high score table. The container
+runs as the unprivileged `nginx` user (uid 101), so `/scores` must be writable by 101.
 Files can sit at the top level or in subfolders; filenames are matched
 case-insensitively. Everything in it is downloaded by every visitor, so leave out
 extras like `pinball.exe` or `table.bmp`.
